@@ -5,6 +5,7 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render CourseIntro out/course-intro.mp4",
+    "render:color": "remotion render ColorEngine out/color-engine.mp4",
     "typecheck": "tsc --noEmit"
   },
   "repository": {

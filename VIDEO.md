@@ -1,20 +1,30 @@
-# Course intro video
+# Videos
 
-A [Remotion](https://www.remotion.dev/) composition that animates the four steps
-of this course: create a branch, commit a file, open a pull request, merge it.
+[Remotion](https://www.remotion.dev/) compositions, registered in `src/Root.tsx`.
+
+| Composition   | Source                | Size      | Length          |
+| ------------- | --------------------- | --------- | --------------- |
+| `CourseIntro` | `src/CourseIntro.tsx` | 1920×1080 | 480 frames (16s) |
+| `ColorEngine` | `src/ColorVideo.tsx`  | 1080×1920 | 270 frames (9s)  |
+
+`CourseIntro` animates the four steps of this course: create a branch, commit a
+file, open a pull request, merge it. Section timing comes from the `<Sequence>`
+blocks at the bottom of the file.
+
+`ColorEngine` is a vertical short-form palette video — palette slides, a fanned
+3D card stack, then a luminance bar chart. It uses `<Series>`, so each scene's
+duration is set on its own `<Series.Sequence>` and the three must sum to the
+composition's `durationInFrames`.
 
 ## Commands
 
 ```bash
 npm install
-npm run studio     # interactive editor at http://localhost:3000
-npm run render     # writes out/course-intro.mp4
+npm run studio               # interactive editor at http://localhost:3000
+npm run render               # writes out/course-intro.mp4
+npm run render:color         # writes out/color-engine.mp4
 npm run typecheck
 ```
-
-`CourseIntro` is 1920×1080 at 30fps, 480 frames (16s). The composition lives in
-`src/CourseIntro.tsx`; timing for the three sections is set by the `<Sequence>`
-blocks at the bottom of that file.
 
 ## Notes
 
