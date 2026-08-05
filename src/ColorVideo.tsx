@@ -44,6 +44,15 @@ const PaletteScene = ({colors}: {colors: {name: string; hex: string}[]}) => {
 // -------------------------------------------------------------
 // 2. 3D 입체 스택 & 팬(Fanned) 씬 (STACKED / FANNED)
 // -------------------------------------------------------------
+// 카드 색 위에서 읽히는 글자색 (밝은 카드는 검정, 어두운 카드는 흰색)
+const labelColorOn = (hex: string) => {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.6 ? '#111' : '#FFF';
+};
+
 const Stacked3DScene = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -62,7 +71,8 @@ const Stacked3DScene = () => {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        perspective: 1200,
+        // 원근이 약할수록 앞 카드가 덜 커져서 뒤 카드 라벨을 덜 가린다
+        perspective: 1800,
       }}
     >
       <div
@@ -76,7 +86,8 @@ const Stacked3DScene = () => {
       >
         {stackColors.map((hex, idx) => {
           const spread = spring({frame: frame - idx * 3, fps, config: {damping: 15}});
-          const offsetZ = interpolate(spread, [0, 1], [0, idx * 55]);
+          // 화면상 간격 = offsetZ * sin(rotateX). 라벨 높이보다 넉넉해야 안 가려진다
+          const offsetZ = interpolate(spread, [0, 1], [0, idx * 95]);
 
           return (
             <div
@@ -91,8 +102,8 @@ const Stacked3DScene = () => {
                 transform: `translateZ(${offsetZ}px)`,
                 display: 'flex',
                 alignItems: 'flex-end',
-                padding: 24,
-                color: '#FFF',
+                padding: 18,
+                color: labelColorOn(hex),
                 fontSize: 22,
                 fontWeight: 'bold',
                 fontFamily: 'monospace',
