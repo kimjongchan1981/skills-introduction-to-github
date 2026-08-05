@@ -20,10 +20,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ColorEngine"
         component={ColorVideo}
-        durationInFrames={270} // 총 9초 (30fps 기준)
+        durationInFrames={540} // 총 18초 (30fps 기준)
         fps={30}
         width={1080} // 숏폼 비디오 세로 비율 (1080x1920)
         height={1920}
+        // public/narration.wav 를 받아두었다면 'narration.wav' 로 바꾸면 나레이션이 붙는다
+        defaultProps={{narrationFile: null as string | null}}
       />
     </>
   );

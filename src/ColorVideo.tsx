@@ -1,4 +1,4 @@
-import {Series, spring, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
+import {Audio, Series, spring, staticFile, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import React from 'react';
 
 // -------------------------------------------------------------
@@ -170,7 +170,11 @@ const LuminanceChartScene = () => {
 // -------------------------------------------------------------
 // 메인 시퀀스 타임라인 구성
 // -------------------------------------------------------------
-export const ColorVideo = () => {
+/**
+ * narrationFile: public/ 안에 있는 나레이션 오디오 파일명.
+ * 파일이 없으면 null로 두면 되고, 그 경우 무음으로 렌더된다.
+ */
+export const ColorVideo = ({narrationFile}: {narrationFile?: string | null}) => {
   const grays = [
     {name: 'MIDNIGHT BLACK', hex: '#101820'},
     {name: 'STEEL GRAY', hex: '#5E6A71'},
@@ -180,19 +184,20 @@ export const ColorVideo = () => {
 
   return (
     <div style={{width: '100%', height: '100%', display: 'flex'}}>
+      {narrationFile ? <Audio src={staticFile(narrationFile)} /> : null}
       <Series>
-        {/* 1. 팔레트 리스트 씬 (90프레임 = 3초) */}
-        <Series.Sequence durationInFrames={90}>
+        {/* 1. 팔레트 리스트 씬 (180프레임 = 6초) */}
+        <Series.Sequence durationInFrames={180}>
           <PaletteScene colors={grays} />
         </Series.Sequence>
 
-        {/* 2. 3D 스택 씬 (90프레임 = 3초) */}
-        <Series.Sequence durationInFrames={90}>
+        {/* 2. 3D 스택 씬 (180프레임 = 6초) */}
+        <Series.Sequence durationInFrames={180}>
           <Stacked3DScene />
         </Series.Sequence>
 
-        {/* 3. 바 차트 씬 (90프레임 = 3초) */}
-        <Series.Sequence durationInFrames={90}>
+        {/* 3. 바 차트 씬 (180프레임 = 6초) */}
+        <Series.Sequence durationInFrames={180}>
           <LuminanceChartScene />
         </Series.Sequence>
       </Series>

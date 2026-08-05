@@ -16,6 +16,21 @@ blocks at the bottom of the file.
 duration is set on its own `<Series.Sequence>` and the three must sum to the
 composition's `durationInFrames`.
 
+## Narration
+
+`ColorEngine` takes a `narrationFile` prop naming a file in `public/`. It
+defaults to `null`, which renders silent. To add the voice-over:
+
+1. Put the audio file in `public/` (e.g. `public/narration.wav`).
+2. Set `defaultProps={{narrationFile: 'narration.wav'}}` in `src/Root.tsx`, or
+   pass `--props='{"narrationFile":"narration.wav"}'` to `remotion render`.
+
+The scene timing (6s each, 18s total) is paced for this Korean script:
+
+> 네 가지 회색으로 시작합니다. 미드나이트 블랙에서 클라우드 화이트까지.
+> 색을 층층이 쌓고 펼치면, 팔레트의 깊이가 드러납니다.
+> 밝기를 수치로 비교합니다. 대비가 클수록 화면은 또렷해집니다.
+
 ## Commands
 
 ```bash
