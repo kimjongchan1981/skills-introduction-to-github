@@ -1,0 +1,171 @@
+import { Series, spring, useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
+import React from 'react';
+
+// -------------------------------------------------------------
+// 1. 팔레트 슬라이드 씬 (FOUR GRAYS)
+// -------------------------------------------------------------
+const PaletteScene = ({ colors }: { colors: { name: string; hex: string }[] }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  return (
+    <div style={{ flex: 1, backgroundColor: '#000', display: 'flex', flexDirection: 'column' }}>
+      {colors.map((item, idx) => {
+        const delay = idx * 4;
+        const progress = spring({ frame: frame - delay, fps, config: { damping: 14 } });
+        const translateY = interpolate(progress, [0, 1], [120, 0]);
+        const opacity = interpolate(progress, [0, 1], [0, 1]);
+
+        return (
+          <div
+            key={item.hex}
+            style={{
+              flex: 1,
+              backgroundColor: item.hex,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'center',
+              transform: `translateY(${translateY}px)`,
+              opacity,
+              color: idx === 3 ? '#111' : '#FFF',
+              fontFamily: 'Inter, Helvetica, sans-serif',
+            }}
+          >
+            <h2 style={{ margin: 0, fontSize: 44, fontWeight: 800, letterSpacing: 2 }}>{item.name}</h2>
+            <p style={{ margin: '8px 0 0 0', fontSize: 24, opacity: 0.7, fontWeight: 600 }}>{item.hex}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// -------------------------------------------------------------
+// 2. 3D 입체 스택 & 팬(Fanned) 씬 (STACKED / FANNED)
+// -------------------------------------------------------------
+const Stacked3DScene = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const stackColors = ['#413C69', '#AD62AA', '#4A47A3', '#EAB9C9', '#32407B'];
+
+  // 카메라/판 회전 각도 애니메이션
+  const rotateX = interpolate(frame, [0, 60], [65, 50], { extrapolateRight: 'clamp' });
+  const rotateZ = interpolate(frame, [0, 60], [0, -35], { extrapolateRight: 'clamp' });
+
+  return (
+    <div style={{ flex: 1, backgroundColor: '#0A0A0C', display: 'flex', justifyContent: 'center', alignItems: 'center', perspective: 1200 }}>
+      <div
+        style={{
+          transform: `rotateX(${rotateX}deg) rotateZ(${rotateZ}deg)`,
+          transformStyle: 'preserve-3d',
+          position: 'relative',
+          width: 420,
+          height: 260,
+        }}
+      >
+        {stackColors.map((hex, idx) => {
+          const spread = spring({ frame: frame - idx * 3, fps, config: { damping: 15 } });
+          const offsetZ = interpolate(spread, [0, 1], [0, idx * 55]);
+
+          return (
+            <div
+              key={hex}
+              style={{
+                position: 'absolute',
+                width: '100%',
+                height: '100%',
+                backgroundColor: hex,
+                borderRadius: 16,
+                boxShadow: '0 20px 50px rgba(0,0,0,0.6)',
+                transform: `translateZ(${offsetZ}px)`,
+                display: 'flex',
+                alignItems: 'flex-end',
+                padding: 24,
+                color: '#FFF',
+                fontSize: 22,
+                fontWeight: 'bold',
+                fontFamily: 'monospace',
+              }}
+            >
+              {hex}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// -------------------------------------------------------------
+// 3. 명도 기반 바 차트 씬 (BAR GRAPH ANIMATION)
+// -------------------------------------------------------------
+const LuminanceChartScene = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const chartData = [
+    { hex: '#101820', val: 9 },
+    { hex: '#5E6A71', val: 42 },
+    { hex: '#BFC7CE', val: 78 },
+    { hex: '#F3F5F7', val: 96 },
+  ];
+
+  return (
+    <div style={{ flex: 1, backgroundColor: '#0D0D0E', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', paddingBottom: 180, gap: 36 }}>
+      {chartData.map((item, idx) => {
+        const heightProgress = spring({ frame: frame - idx * 5, fps, config: { damping: 12 } });
+        const barHeight = interpolate(heightProgress, [0, 1], [0, item.val * 6.5]);
+
+        return (
+          <div key={item.hex} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+            <span style={{ color: '#FFF', fontSize: 32, fontWeight: 800, fontFamily: 'sans-serif' }}>{item.val}</span>
+            <div
+              style={{
+                width: 90,
+                height: barHeight,
+                backgroundColor: item.hex,
+                borderRadius: '8px 8px 0 0',
+              }}
+            />
+            <span style={{ color: '#888', fontSize: 18, fontFamily: 'monospace', fontWeight: 600 }}>{item.hex}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// -------------------------------------------------------------
+// 메인 시퀀스 타임라인 구성
+// -------------------------------------------------------------
+export const ColorVideo: React.FC = () => {
+  const grays = [
+    { name: 'MIDNIGHT BLACK', hex: '#101820' },
+    { name: 'STEEL GRAY', hex: '#5E6A71' },
+    { name: 'MIST GRAY', hex: '#BFC7CE' },
+    { name: 'CLOUD WHITE', hex: '#F3F5F7' },
+  ];
+
+  return (
+    <div style={{ width: '100%', height: '100%', display: 'flex' }}>
+      <Series>
+        {/* 1. 팔레트 리스트 씬 (90프레임 = 3초) */}
+        <Series.Sequence durationInFrames={90}>
+          <PaletteScene colors={grays} />
+        </Series.Sequence>
+
+        {/* 2. 3D 스택 씬 (90프레임 = 3초) */}
+        <Series.Sequence durationInFrames={90}>
+          <Stacked3DScene />
+        </Series.Sequence>
+
+        {/* 3. 바 차트 씬 (90프레임 = 3초) */}
+        <Series.Sequence durationInFrames={90}>
+          <LuminanceChartScene />
+        </Series.Sequence>
+      </Series>
+    </div>
+  );
+};
