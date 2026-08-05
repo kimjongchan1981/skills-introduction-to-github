@@ -1,0 +1,34 @@
+{
+  "name": "skills-introduction-to-github",
+  "version": "1.0.0",
+  "description": "Remotion video for the Introduction to GitHub course",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render CourseIntro out/course-intro.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kimjongchan1981/skills-introduction-to-github.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kimjongchan1981/skills-introduction-to-github/issues"
+  },
+  "homepage": "https://github.com/kimjongchan1981/skills-introduction-to-github#readme",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.506",
+    "@remotion/cli": "^4.0.506",
+    "@remotion/renderer": "^4.0.506",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "remotion": "^4.0.506"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -26,6 +26,11 @@
 *.sql
 *.sqlite
 
+# Node / Remotion #
+###################
+node_modules/
+out/
+
 # OS generated files #
 ######################
 .DS_Store
